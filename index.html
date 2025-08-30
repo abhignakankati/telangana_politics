@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telangana Political History - Digital Archive</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/timeline.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <div class="telangana-emblem">తె</div>
+            </div>
+            <div class="loading-spinner"></div>
+            <h2>Loading Telangana Political Archive</h2>
+            <p>Preserving the legacy of our statehood journey</p>
+        </div>
+    </div>
+
+    <!-- Authentication Modal -->
+    <div id="auth-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="auth-logo">
+                    <div class="telangana-emblem">తె</div>
+                    <div>
+                        <h2 id="auth-title">Welcome to Telangana Archive</h2>
+                        <p>Explore the rich political heritage of our state</p>
+                    </div>
+                </div>
+                <button id="close-auth" class="close-btn">&times;</button>
+            </div>
+            <div class="auth-forms">
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form active">
+                    <div class="input-group">
+                        <input type="email" id="login-email" placeholder="Email Address" required>
+                        <label>Email Address</label>
+                        <span class="input-line"></span>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="login-password" placeholder="Password" required>
+                        <label>Password</label>
+                        <span class="input-line"></span>
+                    </div>
+                    <button type="submit" class="auth-btn">
+                        <span>Sign In</span>
+                        <div class="btn-loader hidden"></div>
+                    </button>
+                    <p class="auth-switch">New to the archive? <span id="show-signup">Create Account</span></p>
+                </form>
+
+                <!-- Signup Form -->
+                <form id="signup-form" class="auth-form">
+                    <div class="input-group">
+                        <input type="text" id="signup-name" placeholder="Full Name" required>
+                        <label>Full Name</label>
+                        <span class="input-line"></span>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="signup-email" placeholder="Email Address" required>
+                        <label>Email Address</label>
+                        <span class="input-line"></span>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="signup-password" placeholder="Password" required>
+                        <label>Password (min 6 characters)</label>
+                        <span class="input-line"></span>
+                    </div>
+                    <button type="submit" class="auth-btn">
+                        <span>Create Account</span>
+                        <div class="btn-loader hidden"></div>
+                    </button>
+                    <p class="auth-switch">Already have an account? <span id="show-login">Sign In</span></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app" class="app hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <div class="telangana-emblem">తె</div>
+                        <div class="logo-text">
+                            <h1>Telangana Political Archive</h1>
+                            <span>Digital Heritage Collection</span>
+                        </div>
+                    </div>
+                    <nav class="nav">
+                        <button class="nav-btn active" data-section="home">
+                            <span class="nav-icon">🏠</span>
+                            <span>Home</span>
+                        </button>
+                        <button class="nav-btn" data-section="timeline">
+                            <span class="nav-icon">📅</span>
+                            <span>Timeline</span>
+                        </button>
+                        <button class="nav-btn" data-section="leaders">
+                            <span class="nav-icon">👥</span>
+                            <span>Leaders</span>
+                        </button>
+                        <button class="nav-btn" data-section="parties">
+                            <span class="nav-icon">🏛️</span>
+                            <span>Parties</span>
+                        </button>
+                        <button class="nav-btn" data-section="events">
+                            <span class="nav-icon">⚡</span>
+                            <span>Events</span>
+                        </button>
+                    </nav>
+                    <div class="header-actions">
+                        <div class="search-container">
+                            <input type="text" id="search-input" placeholder="Search archive... (API Ready)">
+                            <button class="search-btn" id="search-btn">
+                                <span class="search-icon">🔍</span>
+                            </button>
+                            <button class="api-config-btn" id="api-config-btn" title="Configure API">
+                                <span>⚙️</span>
+                            </button>
+                        </div>
+                        <div class="user-menu">
+                            <div class="user-avatar">
+                                <span id="user-initials">U</span>
+                            </div>
+                            <div class="user-info">
+                                <span id="user-name">User</span>
+                                <button id="logout-btn" class="logout-btn">Logout</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="container">
+                <!-- Home Section -->
+                <section id="home-section" class="section active">
+                    <div class="hero">
+                        <div class="hero-content">
+                            <h1 class="hero-title">Telangana Political Heritage</h1>
+                            <p class="hero-subtitle">Discover the remarkable journey of Telangana's formation, from the historic struggle for statehood to the leaders who shaped our destiny</p>
+                            <div class="hero-stats">
+                                <div class="stat-card">
+                                    <div class="stat-number">69</div>
+                                    <div class="stat-label">Years of Struggle</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number">2014</div>
+                                    <div class="stat-label">Statehood Achieved</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number">31</div>
+                                    <div class="stat-label">Districts</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number">119</div>
+                                    <div class="stat-label">Assembly Seats</div>
+                                </div>
+                            </div>
+                            <div class="hero-actions">
+                                <button class="cta-btn primary" data-navigate="timeline">
+                                    <span>Explore Timeline</span>
+                                    <span class="btn-arrow">→</span>
+                                </button>
+                                <button class="cta-btn secondary" data-navigate="leaders">
+                                    <span>Meet the Leaders</span>
+                                    <span class="btn-arrow">→</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hero-visual">
+                            <div class="telangana-map">
+                                <div class="map-marker" data-district="Hyderabad">
+                                    <div class="marker-pulse"></div>
+                                    <span>Hyderabad</span>
+                                </div>
+                                <div class="map-marker" data-district="Warangal">
+                                    <div class="marker-pulse"></div>
+                                    <span>Warangal</span>
+                                </div>
+                                <div class="map-marker" data-district="Nizamabad">
+                                    <div class="marker-pulse"></div>
+                                    <span>Nizamabad</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Overview -->
+                    <div class="overview-section">
+                        <h2 class="section-title">The Journey to Statehood</h2>
+                        <div class="overview-grid">
+                            <div class="overview-card" data-navigate="timeline">
+                                <div class="card-icon">📜</div>
+                                <h3>Historical Timeline</h3>
+                                <p>From 1956 merger to 2014 statehood - explore key milestones in Telangana's political evolution</p>
+                                <div class="card-footer">
+                                    <span class="explore-link">Explore Timeline →</span>
+                                </div>
+                            </div>
+                            <div class="overview-card" data-navigate="leaders">
+                                <div class="card-icon">👑</div>
+                                <h3>Visionary Leaders</h3>
+                                <p>Meet the leaders who fought for Telangana's identity and shaped its political landscape</p>
+                                <div class="card-footer">
+                                    <span class="explore-link">Meet Leaders →</span>
+                                </div>
+                            </div>
+                            <div class="overview-card" data-navigate="parties">
+                                <div class="card-icon">🏛️</div>
+                                <h3>Political Parties</h3>
+                                <p>Understand the role of various political parties in Telangana's democratic journey</p>
+                                <div class="card-footer">
+                                    <span class="explore-link">View Parties →</span>
+                                </div>
+                            </div>
+                            <div class="overview-card" data-navigate="events">
+                                <div class="card-icon">⚡</div>
+                                <h3>Historic Events</h3>
+                                <p>Significant events that defined Telangana's path to statehood and beyond</p>
+                                <div class="card-footer">
+                                    <span class="explore-link">Discover Events →</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Timeline Section -->
+                <section id="timeline-section" class="section">
+                    <div class="section-header">
+                        <h2>Political Timeline</h2>
+                        <p>Journey through Telangana's remarkable path from merger to statehood</p>
+                        <div class="timeline-filters">
+                            <button class="filter-btn active" data-filter="all">All Events</button>
+                            <button class="filter-btn" data-filter="movement">Statehood Movement</button>
+                            <button class="filter-btn" data-filter="formation">State Formation</button>
+                            <button class="filter-btn" data-filter="governance">Governance</button>
+                        </div>
+                    </div>
+                    <div class="timeline-container">
+                        <div id="timeline" class="timeline"></div>
+                    </div>
+                </section>
+
+                <!-- Leaders Section -->
+                <section id="leaders-section" class="section">
+                    <div class="section-header">
+                        <h2>Architects of Telangana</h2>
+                        <p>Visionary leaders who fought for and built our state</p>
+                        <div class="leaders-categories">
+                            <button class="category-btn active" data-category="all">All Leaders</button>
+                            <button class="category-btn" data-category="freedom-fighters">Freedom Fighters</button>
+                            <button class="category-btn" data-category="statehood-leaders">Statehood Leaders</button>
+                            <button class="category-btn" data-category="chief-ministers">Chief Ministers</button>
+                        </div>
+                    </div>
+                    <div id="leaders-grid" class="leaders-grid"></div>
+                </section>
+
+                <!-- Political Parties Section -->
+                <section id="parties-section" class="section">
+                    <div class="section-header">
+                        <h2>Political Landscape</h2>
+                        <p>Major political parties and their role in Telangana's democracy</p>
+                        <div class="election-timeline">
+                            <button class="election-btn active" data-election="2023">2023 Elections</button>
+                            <button class="election-btn" data-election="2018">2018 Elections</button>
+                            <button class="election-btn" data-election="2014">2014 Elections</button>
+                        </div>
+                    </div>
+                    <div id="parties-grid" class="parties-grid"></div>
+                    <div class="election-results" id="election-results"></div>
+                </section>
+
+                <!-- Events Section -->
+                <section id="events-section" class="section">
+                    <div class="section-header">
+                        <h2>Historic Milestones</h2>
+                        <p>Pivotal events that shaped Telangana's political destiny</p>
+                        <div class="impact-filters">
+                            <button class="impact-btn active" data-impact="all">All Events</button>
+                            <button class="impact-btn" data-impact="high">High Impact</button>
+                            <button class="impact-btn" data-impact="medium">Medium Impact</button>
+                            <button class="impact-btn" data-impact="cultural">Cultural</button>
+                        </div>
+                    </div>
+                    <div id="events-grid" class="events-grid"></div>
+                </section>
+            </div>
+        </main>
+
+        <!-- API Configuration Modal -->
+        <div id="api-modal" class="modal-overlay hidden">
+            <div class="modal-content api-modal">
+                <div class="modal-header">
+                    <h2>API Configuration</h2>
+                    <p>Configure corpus.swecha.org API for enhanced search</p>
+                    <button id="close-api-modal" class="close-btn">&times;</button>
+                </div>
+                <div class="api-form">
+                    <div class="input-group">
+                        <input type="text" id="api-key" placeholder="Enter API Key">
+                        <label>Corpus Swecha API Key</label>
+                        <span class="input-line"></span>
+                    </div>
+                    <div class="input-group">
+                        <input type="url" id="api-endpoint" placeholder="https://corpus.swecha.org/api" value="https://corpus.swecha.org/api">
+                        <label>API Endpoint</label>
+                        <span class="input-line"></span>
+                    </div>
+                    <div class="api-status" id="api-status">
+                        <span class="status-indicator offline"></span>
+                        <span>API Not Connected</span>
+                    </div>
+                    <div class="api-actions">
+                        <button type="button" id="test-api" class="api-btn secondary">Test Connection</button>
+                        <button type="button" id="save-api" class="api-btn primary">Save Configuration</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced Search Overlay -->
+        <div id="search-overlay" class="search-overlay hidden">
+            <div class="search-modal">
+                <div class="search-header">
+                    <div class="search-title">
+                        <h3>Search Results</h3>
+                        <div class="search-meta">
+                            <span id="search-count">0 results</span>
+                            <span id="search-source">Local Archive</span>
+                        </div>
+                    </div>
+                    <button id="close-search" class="close-btn">&times;</button>
+                </div>
+                <div class="search-filters">
+                    <button class="search-filter active" data-filter="all">All</button>
+                    <button class="search-filter" data-filter="timeline">Timeline</button>
+                    <button class="search-filter" data-filter="leaders">Leaders</button>
+                    <button class="search-filter" data-filter="parties">Parties</button>
+                    <button class="search-filter" data-filter="events">Events</button>
+                </div>
+                <div id="search-results-content" class="search-results-content">
+                    <div class="search-placeholder">
+                        <div class="search-placeholder-icon">🔍</div>
+                        <p>Start typing to search the archive...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leader Detail Modal -->
+        <div id="leader-modal" class="modal-overlay hidden">
+            <div class="modal-content leader-detail-modal">
+                <div class="modal-header leader-header">
+                    <div class="leader-profile">
+                        <div class="leader-avatar" id="modal-leader-avatar"></div>
+                        <div class="leader-info">
+                            <h2 id="modal-leader-name"></h2>
+                            <p id="modal-leader-position"></p>
+                        </div>
+                    </div>
+                    <button id="close-leader-modal" class="close-btn">&times;</button>
+                </div>
+                <div class="leader-detail-content">
+                    <div class="leader-tabs">
+                        <button class="tab-btn active" data-tab="biography">Biography</button>
+                        <button class="tab-btn" data-tab="achievements">Achievements</button>
+                        <button class="tab-btn" data-tab="timeline">Political Journey</button>
+                    </div>
+                    <div class="tab-content">
+                        <div id="biography-tab" class="tab-panel active">
+                            <div id="modal-leader-biography"></div>
+                        </div>
+                        <div id="achievements-tab" class="tab-panel">
+                            <div id="modal-leader-achievements"></div>
+                        </div>
+                        <div id="timeline-tab" class="tab-panel">
+                            <div id="modal-leader-timeline"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification hidden">
+        <div class="notification-icon" id="notification-icon">✓</div>
+        <div class="notification-content">
+            <span id="notification-message"></span>
+            <button id="close-notification" class="notification-close">&times;</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/timeline.js"></script>
+    <script src="js/leaders.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
